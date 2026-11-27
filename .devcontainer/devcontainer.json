@@ -1,6 +1,6 @@
 {
-    "name": "pa-seminar-rocq-tuto",
-    "image": "cohencyril/pa-seminar-rocq-tuto",
+    "name": "m2-pp",
+    "image": "cohencyril/m2-pp",
     "postAttachCommand": "make -j8 -k",
     "customizations": {
         "vscode": {

@@ -17,7 +17,14 @@ A [Rocq tutorial](theories/tutorial.v) for Proof Assistant Seminar 2026-2027"""
 build: [make "-j%{jobs}%"]
 install: [make "install"]
 depends: [
-  "coq" 
+  "rocq-core"
+  "rocq-stdlib"
+  "elpi" {= "4.1.1"}
+  "elpi-lsp" {= "4.1.1"}
+  "rocq-elpi" {= "3.7.0"}
+  "elpi-lsp" {= "3.7.0"}
+  "rocq-elpi-lsp-shim" {= "3.7.0"}
+  "vsrocq-language-server" {= "2.5.1"}
   "rocq-mathcomp-character" {= "2.6.0"}
   "rocq-mathcomp-analysis" {= "1.19.0"}
 ]

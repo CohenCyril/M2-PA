@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Module theories.exercises7_todo</title>
+<meta name="description" content="Documentation of Coq module master" />
+<link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/coq.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath/texmath.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+<link href="rocqnavi.css" rel="stylesheet" type="text/css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script type="text/javascript" src="rocqnavi.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+</head>
+
+<body onload="init()">
+
+  <main>
+    <div class="sidebar">
+      <h2>Files</h2>
+      
+    </div>
+
+  <div class="coq">
+
+    <div class="content">
+      <p>
+        <a href="./index.html">Top</a>
+        
+      </p>
+      <h1 class="title">Module theories.exercises7_todo</h1>
+<span class="vernacular">From</span><span class="id"> elpi</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> elpi</span>.<br/>
+<span class="vernacular">From</span><span class="id"> HB</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> structures</span>.<br/>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> boot</span>.<br/>
+<br/>
+<span class="vernacular">Module</span><span class="id"> ToyHierarchy</span>.<br/>
+<span class="vernacular">Declare</span><span class="vernacular"> Scope</span><span class="id"> toy_scope</span>.<br/>
+<span class="vernacular">Open</span><span class="vernacular"> Scope</span><span class="id"> toy_scope</span>.<br/>
+<span class="vernacular">Delimit</span><span class="vernacular"> Scope</span><span class="id"> toy_scope</span><span class="gallina-kwd"> with</span><span class="id"> H</span>.<br/>
+<div class="doc md">
+# Exercise 1.
+
+## Question 1. Define a small hierarchy with Semigroups and Monoids.
+</div>
+<span class="hierarchy-builder">HB</span>.<span class="id">mixin</span><span class="vernacular"> Record</span><span class="id"> isSemigroup</span> (<span class="id">S</span><span class="id"> :</span><span class="gallina-kwd"> Type</span>)<span class="id"> :=</span><span class="id"> {</span><br/>
+<span class="id">}</span>.<br/>
+<span class="hierarchy-builder">HB</span>.<span class="id">structure</span><span class="vernacular"> Definition</span><span class="id"> Semigroup</span><span class="id"> :=</span><span class="id"> {</span><span class="id"> S</span><span class="id"> of</span><span class="id"> isSemigroup</span><span class="id"> S</span><span class="id"> }</span>.<br/>
+<span class="vernacular">Fail</span><span class="vernacular"> Notation</span> <span class="quoted">"x + y"</span><span class="id"> :=</span> (<span class="id">add</span><span class="id"> x</span><span class="id"> y</span>)<span class="id"> :</span><span class="id"> toy_scope</span>.<br/>
+<br/>
+<div class="doc md">
+## Question 2. Show that bool is a SemiGroup and then a Monoid.
+</div>
+<span class="vernacular">Fail</span><span class="id"> HB</span>.<span class="id">instance</span><span class="vernacular"> Definition</span><span class="id"> _</span><span class="id"> :=</span><span class="id"> isSemigroup</span>.<span class="id">Build</span><span class="id"> bool</span><span class="id"> addb</span><span class="id"> addbA</span>.<br/>
+<span class="vernacular">End</span><span class="id"> ToyHierarchy</span>.<br/>
+<br/>
+<div class="doc md">
+## Question 3. Add Magmas to the hierarchy.
+- You will need to ammend the code before the start of question 1.
+- However, Everything after [HB.structure Definition SemiGroup] must be left untouched.
+</div>
+<br/>
+<div class="doc md">
+## Question 3 bis. Also add Unital Magmas
+- see [the wikipedia page of Semigroups](https://en.wikipedia.org/wiki/Semigroup)
+- and [nlab page on Unital Magmas](https://ncatlab.org/nlab/show/unital+magma)
+------
+</div>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> order</span>.<br/>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> algebra</span>.<br/>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> field</span>.<br/>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> zify</span><span class="id"> ring</span>.<br/>
+<br/>
+<span class="gallina-kwd">Set</span><span class="vernacular"> Implicit</span><span class="vernacular"> Arguments</span>.<br/>
+<span class="vernacular">Unset</span><span class="vernacular"> Strict</span><span class="vernacular"> Implicit</span>.<br/>
+<span class="vernacular">Unset</span><span class="vernacular"> Printing</span><span class="vernacular"> Implicit</span><span class="vernacular"> Defensive</span>.<br/>
+<br/>
+<span class="vernacular">Import</span><span class="id"> GRing</span>.<span class="id">Theory</span>.<br/>
+<span class="vernacular">Local</span><span class="vernacular"> Open</span><span class="vernacular"> Scope</span><span class="id"> ring_scope</span>.<br/>
+<div class="doc md">
+# Exercise 2.
+
+## Question 1. Define Lie Algebras
+
+- see [the wikipedia definition for example](https://fr.wikipedia.org/wiki/Alg%C3%A8bre_de_Lie)
+</div>
+<br/>
+<span class="hierarchy-builder">HB</span>.<span class="id">mixin</span><span class="vernacular"> Record</span><span class="id"> isLieAlgebra</span><span class="id"> R</span><span class="id"> A</span><span class="id"> of</span><span class="id"> GRing</span>.<span class="id">Algebra</span><span class="id"> R</span><span class="id"> A</span><span class="id"> :=</span><span class="id"> {</span><br/>
+&nbsp;&nbsp;<span class="id">bracket</span><span class="id"> :</span><span class="id"> A</span><span class="id"> -&gt;</span><span class="id"> A</span><span class="id"> -&gt;</span><span class="id"> A;</span><br/>
+<span class="id">}</span>.<br/>
+<span class="id">#[short</span>(<span class="id">type=</span><span class="quoted">"lieAlgebraType"</span>)<span class="id">]</span><br/>
+<span class="hierarchy-builder">HB</span>.<span class="id">structure</span><span class="vernacular"> Definition</span><span class="id"> LieAlgebra</span><span class="id"> R</span><span class="id"> :=</span><span class="id"> {A</span><span class="id"> of</span><span class="id"> isLieAlgebra</span><span class="id"> R</span><span class="id"> A}</span>.<br/>
+<br/>
+<span class="vernacular">Notation</span> <span class="quoted">"'[ x , y ]"</span><span class="id"> :=</span> (<span class="id">bracket</span><span class="id"> x</span><span class="id"> y</span>)<span class="id"> :</span><span class="id"> ring_scope</span>.<br/>
+<br/>
+<span class="hierarchy-builder">HB</span>.<span class="id">howto</span><span class="id"> bracket</span><span class="id"> GRing</span>.<span class="id">Linear</span>.<span class="id">type</span>.<br/>
+<div class="doc md">
+Uncomment this when you're done
+</div>
+<div class="doc md">
+## Question 2.
+Show that square matrices form a lie algebra.
+</div>
+<span class="vernacular">Section</span><span class="id"> mx</span>.<br/>
+<br/>
+<span class="vernacular">Variable</span> (<span class="id">F</span><span class="id"> :</span><span class="id"> comRingType</span>) (<span class="id">n</span><span class="id"> :</span><span class="id"> nat</span>).<br/>
+<span class="vernacular">Notation</span><span class="id"> gl</span><span class="id"> :=</span><span class="id"> 'M[F]_n</span>.<span class="id">+1</span>.<br/>
+<span class="vernacular">Implicit</span><span class="id"> Types</span> (<span class="id">M</span><span class="id"> N</span><span class="id"> P</span><span class="id"> :</span><span class="id"> gl</span>).<br/>
+<br/>
+<span class="vernacular">Definition</span><span class="id"> mxbracket</span><span class="id"> M</span><span class="id"> N</span><span class="id"> :</span><span class="id"> gl</span><span class="id"> :=</span><span class="id"> M</span><span class="id"> *</span><span class="id"> N</span><span class="id"> -</span><span class="id"> N</span><span class="id"> *</span><span class="id"> M</span>.<br/>
+<span class="vernacular">Local</span><span class="vernacular"> Notation</span> <span class="quoted">"'[ x , y ]"</span><span class="id"> :=</span> (<span class="id">mxbracket</span><span class="id"> x</span><span class="id"> y</span>)<span class="id"> :</span><span class="id"> ring_scope</span>.<br/>
+<br/>
+<span class="vernacular">Lemma</span><span class="id"> mxbracket_linear_r</span><span class="id"> M</span><span class="id"> :</span><span class="id"> linear</span> (<span class="id">mxbracket</span><span class="id"> M</span>).<br/>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+Admitted.</div></details>
+<br/>
+<span class="vernacular">Lemma</span><span class="id"> mxbracket_linear_l</span><span class="id"> M</span><span class="id"> :</span><span class="id"> linear</span> (<span class="id">mxbracket^~</span><span class="id"> M</span>).<br/>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+Admitted.</div></details>
+<br/>
+<span class="vernacular">Lemma</span><span class="id"> mxbracketrr</span><span class="id"> M</span><span class="id"> :</span><span class="id"> '[M,</span><span class="id"> M]</span><span class="id"> =</span><span class="id"> 0</span>.<br/>
+<br/>
+<span class="vernacular">Lemma</span><span class="id"> mxbracket_jacobi</span><span class="id"> M</span><span class="id"> N</span><span class="id"> P</span><span class="id"> :</span><span class="id"> '[M,</span><span class="id"> '[N,</span><span class="id"> P]]</span><span class="id"> +</span><span class="id"> '[N,</span><span class="id"> '[P,</span><span class="id"> M]]</span><span class="id"> +</span><span class="id"> '[P,</span><span class="id"> '[M,</span><span class="id"> N]]</span><span class="id"> =</span><span class="id"> 0</span>.<br/>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+Admitted.</div></details>
+<br/>
+<br/>
+<span class="vernacular">End</span><span class="id"> mx</span>.<br/>
+<br/>
+<span class="vernacular">Fail</span><span class="vernacular"> Check</span> (<span class="gallina-kwd">fun</span> (<span class="id">F</span><span class="id"> :</span><span class="id"> fieldType</span>)<span class="id"> n</span><span class="id"> =&gt;</span><span class="id"> 'M[F]_n</span>.<span class="id">+1</span><span class="id"> :</span><span class="id"> lieAlgebraType</span><span class="id"> F</span>).<br/>
+<div class="doc md">
+
+# Exercise 3. Monads!
+
+- Define monads and show that some classic monads are monads
+- Also redefine monads with `ret`, `bind` _and_ `join`, and define factories with
+  just `ret` and `bind` or `ret`, `map` and `join` (and abstract functors away).
+</div>
+<br/>
+<span class="hierarchy-builder">HB</span>.<span class="id">mixin</span><span class="vernacular"> Record</span><span class="id"> isMonad</span> (<span class="id">M</span><span class="id"> :</span><span class="gallina-kwd"> Type</span><span class="id"> -&gt;</span><span class="gallina-kwd"> Type</span>)<span class="id"> :=</span><span class="id"> {</span><br/>
+<span class="id">}</span>.<br/>
+<span class="hierarchy-builder">HB</span>.<span class="id">structure</span><span class="vernacular"> Definition</span><span class="id"> Monad</span><span class="id"> :=</span><span class="id"> {</span><span class="id"> M</span><span class="id"> of</span><span class="id"> isMonad</span><span class="id"> M</span><span class="id"> }</span>.<br/>
+<span class="vernacular">Fail</span><span class="vernacular"> Arguments</span><span class="id"> ret</span><span class="id"> {s</span><span class="id"> A}</span>. <br/>
+<span class="vernacular">Fail</span><span class="vernacular"> Arguments</span><span class="id"> bind</span><span class="id"> {s</span><span class="id"> A</span><span class="id"> B}</span>. <br/>
+<span class="vernacular">Fail</span><span class="vernacular"> Notation</span> <span class="quoted">"'let' x '<-' u 'in' v"</span><span class="id"> :=</span> (<span class="id">bind</span> (<span class="gallina-kwd">fun</span><span class="id"> x</span><span class="id"> =&gt;</span><span class="id"> v</span>)<span class="id"> u</span>)<br/>
+&nbsp;&nbsp;(<span class="id">x</span><span class="id"> name,</span><span class="gallina-kwd"> at</span><span class="id"> level</span><span class="id"> 200</span>).<br/>
+<br/>
+<span class="vernacular">Axiom</span><span class="id"> funext</span><span class="id"> :</span><span class="gallina-kwd"> forall</span><span class="id"> A</span><span class="id"> B</span> (<span class="id">f</span><span class="id"> g</span><span class="id"> :</span><span class="id"> A</span><span class="id"> -&gt;</span><span class="id"> B</span>)<span class="id">,</span><span class="id"> f</span><span class="id"> =1</span><span class="id"> g</span><span class="id"> &lt;-&gt;</span><span class="id"> f</span><span class="id"> =</span><span class="id"> g</span>.<br/>
+<br/>
+<br/>
+<br/>
+
+      <div class="footer"><hr/>Generated by <a href="https://github.com/affeldt-aist/rocqnavi/">rocqnavi</a></div>
+    </div>
+  </div>
+    </main>
+</body>
+</html>

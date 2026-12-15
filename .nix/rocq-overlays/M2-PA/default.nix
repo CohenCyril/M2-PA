@@ -4,7 +4,7 @@
 ## but the full doc is on nixos / nix packages website:
 ## https://nixos.org/manual/nixpkgs/stable/#sec-language-coq
 
-{ lib, mkRocqDerivation, which, rocq-core, rocqnavi
+{ lib, mkRocqDerivation, which, rocq-core, rocqnavi, coq
   ## declare extra dependencies here, to be used in propagateBuildInputs e.g.
   , mathcomp, rocq-elpi, mathcomp-analysis
   , deriving, equations, mathcomp-zify
@@ -43,7 +43,7 @@ with lib; mkRocqDerivation {
   ## - Coq packages (require them at the beginning of the file)
   ## - OCaml packages (use `coq.ocamlPackages.xxx`, no need to require them at the beginning of the file)
   propagatedBuildInputs = [
-    rocq-elpi mathcomp mathcomp-analysis rocqnavi
+    coq rocq-elpi mathcomp mathcomp-analysis rocqnavi
     mathcomp-zify vsrocq-language-server
   ]; ## e.g. `= [ mathcomp coq-elpi ]`
 

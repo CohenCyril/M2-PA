@@ -11,7 +11,7 @@ Import GRing.Theory.
 Local Open Scope ring_scope.
 
 (**md
-## The hierachy of mathematical structures
+## The hierarchy of mathematical structures
 
 This is a central part of the mathematical components library.
 
@@ -30,6 +30,10 @@ This library register a various range of (mathematical) structures.
   - algebra: `algType`
   - finite dimensional vector spaces: `vectType`
   - ...
+
+ *)
+Check fun (R : zmodType) (a b : R) => (a + b).
+(*
 
 These structures share operators: e.g. the operator `(_ + _)`,
 introduced for abelian groups (`zmodType`), is also available for all
@@ -123,11 +127,6 @@ this injection, and gradually inhabit the hierarchy.
 HB.howto Countable.type.
 (* HB: solutions (use 'HB.about F.Build' to see the arguments of each factory F):
     - hasDecEq; hasChoice; isCountable *)
-
-HB.instance Definition _ := Equality.copy myint (can_type natsum_of_myintK).
-
-(* HB.instance Definition _ : hasChoice myint := CanChoiceMixin natsum_of_myintK. *)
-(* HB.instance Definition _ : isCountable myint := CanCountMixin natsum_of_myintK. *)
 
 (* Advanced way of doing it one go: *)
 HB.instance Definition _ :=
@@ -286,7 +285,7 @@ Print GRing.subring_closed.
 Print GRing.subr_2closed.
 Print GRing.mulr_2closed.
 
-Search "rpred" in ssralg.
+Search "rpred".
 
 Search *%R "A" in GRing.Theory.
 

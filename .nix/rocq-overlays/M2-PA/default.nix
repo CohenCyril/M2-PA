@@ -6,7 +6,9 @@
 
 { lib, mkRocqDerivation, which, rocq-core, rocqnavi
   ## declare extra dependencies here, to be used in propagateBuildInputs e.g.
-  , mathcomp, rocq-elpi, mathcomp-analysis, deriving, equations, mathcomp-zify
+  , mathcomp, rocq-elpi, mathcomp-analysis
+  , deriving, equations, mathcomp-zify
+  , vsrocq-language-server
   , version ? null }:
 
 with lib; mkRocqDerivation {
@@ -42,7 +44,7 @@ with lib; mkRocqDerivation {
   ## - OCaml packages (use `coq.ocamlPackages.xxx`, no need to require them at the beginning of the file)
   propagatedBuildInputs = [
     rocq-elpi mathcomp mathcomp-analysis rocqnavi
-    mathcomp-zify
+    mathcomp-zify vsrocq-language-server
   ]; ## e.g. `= [ mathcomp coq-elpi ]`
 
   ## Does the package contain OCaml code?
